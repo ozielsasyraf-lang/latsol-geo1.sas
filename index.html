@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Soal Geografi Kelas 11 — GO & Master Geografi</title>
+<style>
+  :root{
+    --biru:#0b3d91; --biru-muda:#1e5fc4; --biru-langit:#e8f0fe;
+    --putih:#ffffff; --abu:#f4f6fb; --teks:#1f2937; --abu-teks:#6b7280;
+    --hijau:#0f9d58; --merah:#d93025; --kuning:#f9ab00; --radius:12px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--abu);color:var(--teks);line-height:1.55;padding-bottom:60px}
+  header{background:linear-gradient(135deg,var(--biru),var(--biru-muda));color:var(--putih);padding:22px 18px}
+  header h1{font-size:1.35rem;letter-spacing:.3px}
+  header p{font-size:.85rem;opacity:.9;margin-top:4px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 14px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:14px 0}
+  .timer-box{display:flex;align-items:center;gap:8px;background:var(--putih);padding:8px 12px;border-radius:var(--radius);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+  .timer{font-weight:700;font-variant-numeric:tabular-nums;color:var(--biru)}
+  .btn{border:none;border-radius:8px;padding:8px 14px;font-size:.85rem;font-weight:600;cursor:pointer;transition:.15s}
+  .btn-primary{background:var(--biru);color:#fff}
+  .btn-primary:hover{background:var(--biru-muda)}
+  .btn-outline{background:var(--putih);color:var(--biru);border:1.5px solid var(--biru)}
+  .btn-outline:hover{background:var(--biru-langit)}
+  .btn-sm{padding:5px 10px;font-size:.78rem}
+  .tabs{display:flex;gap:6px;background:var(--putih);padding:6px;border-radius:var(--radius);box-shadow:0 1px 3px rgba(0,0,0,.08);overflow-x:auto}
+  .tab{flex:1;min-width:120px;text-align:center;padding:10px 8px;border-radius:8px;font-weight:600;font-size:.85rem;cursor:pointer;color:var(--abu-teks);white-space:nowrap;border:none;background:transparent}
+  .tab.active{background:var(--biru);color:#fff}
+  .section{display:none;margin-top:16px}
+  .section.active{display:block}
+  .card{background:var(--putih);border-radius:var(--radius);padding:16px;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .q-num{display:inline-block;background:var(--biru-langit);color:var(--biru);font-weight:700;font-size:.78rem;padding:2px 8px;border-radius:6px;margin-bottom:8px}
+  .q-text{font-size:.95rem;margin-bottom:10px}
+  .stimulus{background:#f8fafc;border-left:4px solid var(--biru-muda);padding:10px 12px;border-radius:0 8px 8px 0;font-size:.88rem;margin:8px 0 12px;white-space:pre-wrap}
+  .options label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:.9rem;margin-bottom:4px;border:1.5px solid transparent}
+  .options label:hover{background:var(--abu)}
+  .options input{margin-top:4px;accent-color:var(--biru)}
+  .options label.selected{border-color:var(--biru);background:var(--biru-langit)}
+  .explain{display:none;margin-top:10px;padding:10px 12px;background:#fffbea;border-left:4px solid var(--kuning);border-radius:0 8px 8px 0;font-size:.85rem}
+  .explain.show{display:block}
+  .explain b{color:var(--biru)}
+  .bs-statement{padding:10px 0;border-bottom:1px dashed #e5e7eb}
+  .bs-statement:last-child{border-bottom:none}
+  .bs-choices{display:flex;gap:14px;margin-top:6px}
+  .bs-choices label{display:flex;gap:6px;align-items:center;font-size:.88rem;cursor:pointer}
+  .bs-choices input{accent-color:var(--biru)}
+  .bs-key{display:none;margin-top:6px;font-size:.82rem;background:#f0fdf4;padding:6px 10px;border-radius:6px;border-left:3px solid var(--hijau)}
+  .bs-key.show{display:block}
+  .essay textarea{width:100%;min-height:110px;padding:10px 12px;border:1.5px solid #d1d5db;border-radius:8px;font-family:inherit;font-size:.9rem;resize:vertical}
+  .essay textarea:focus{outline:none;border-color:var(--biru)}
+  .rubric{display:none;margin-top:10px;background:#f8fafc;border-radius:8px;padding:12px;font-size:.84rem}
+  .rubric.show{display:block}
+  .rubric table{width:100%;border-collapse:collapse;margin-top:6px}
+  .rubric th,.rubric td{border:1px solid #e5e7eb;padding:6px 8px;text-align:left;vertical-align:top}
+  .rubric th{background:var(--biru-langit);font-size:.8rem}
+  .score-badge{display:inline-block;padding:4px 12px;border-radius:20px;font-weight:700;font-size:.85rem}
+  .score-good{background:#dcfce7;color:#166534}
+  .score-mid{background:#fef9c3;color:#854d0e}
+  .score-bad{background:#fee2e2;color:#991b1b}
+  .keys-section{margin-top:24px}
+  .keys-toggle{width:100%;background:var(--putih);border:1.5px solid #d1d5db;border-radius:var(--radius);padding:12px;font-weight:600;cursor:pointer;text-align:left;font-size:.9rem;color:var(--biru)}
+  .keys-content{display:none;background:var(--putih);border-radius:0 0 var(--radius) var(--radius);padding:14px;font-size:.85rem;border:1.5px solid #d1d5db;border-top:none}
+  .keys-content.show{display:block}
+  .keys-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px}
+  .key-item{background:var(--abu);padding:4px 8px;border-radius:4px}
+  .key-item b{color:var(--biru)}
+  .progress-bar{height:6px;background:#e5e7eb;border-radius:3px;overflow:hidden;margin:8px 0}
+  .progress-fill{height:100%;background:var(--biru-muda);width:0%;transition:width .3s}
+  .badge-tka{background:#fef3c7;color:#92400e;font-size:.7rem;padding:2px 7px;border-radius:4px;font-weight:700;margin-left:6px;vertical-align:middle}
+  .note{font-size:.8rem;color:var(--abu-teks);margin-top:4px}
+  @media(max-width:600px){header h1{font-size:1.1rem}.q-text{font-size:.9rem}.toolbar{flex-direction:column;align-items:stretch}.timer-box{justify-content:center}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Bank Soal Geografi Kelas 11</h1>
+    <p>Standar GO &amp; Master Geografi · HOTS+++ · TKA 2026 · 90 Soal Interaktif</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="toolbar">
+    <div class="timer-box">
+      <span>⏱️</span>
+      <span class="timer" id="timerDisplay">120:00</span>
+      <button class="btn btn-sm btn-outline" id="btnTimerStart">Mulai</button>
+      <button class="btn btn-sm btn-outline" id="btnTimerStop">Berhenti</button>
+      <button class="btn btn-sm btn-outline" id="btnTimerReset">Reset</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-outline btn-sm" id="btnResetAll">Hapus Semua Jawaban</button>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-target="pg" role="tab">Pilihan Ganda (45)</button>
+    <button class="tab" data-target="bs" role="tab">Benar/Salah (30)</button>
+    <button class="tab" data-target="esai" role="tab">Esai (15)</button>
+  </div>
+
+  <div id="pg" class="section active">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+      <span class="note">Pilih satu jawaban yang paling tepat. Level C4–C6.</span>
+      <button class="btn btn-primary btn-sm" id="btnCheckPG">Periksa Jawaban PG</button>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progPG"></div></div>
+    <div id="pgContainer"></div>
+    <div id="pgScore" style="margin-top:10px;font-weight:700"></div>
+  </div>
+
+  <div id="bs" class="section">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+      <span class="note">Tentukan Benar atau Salah untuk setiap pernyataan.</span>
+      <button class="btn btn-primary btn-sm" id="btnCheckBS">Periksa Jawaban B/S</button>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progBS"></div></div>
+    <div id="bsContainer"></div>
+    <div id="bsScore" style="margin-top:10px;font-weight:700"></div>
+  </div>
+
+  <div id="esai" class="section">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:8px">
+      <span class="note">Jawab secara terarah. Buka rubrik untuk pedoman penskoran.</span>
+    </div>
+    <div id="esaiContainer"></div>
+  </div>
+
+  <div class="keys-section">
+    <button class="keys-toggle" id="keysToggle">🔑 Tampilkan Kunci Jawaban Ringkas (PG &amp; B/S)</button>
+    <div class="keys-content" id="keysContent">
+      <div class="keys-grid" id="keysGrid"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   DATA SOAL
+   ============================================================ */
+
+const PG = [
+/* ---------- TOPIK 1: FAKTOR KEANEKARAGAMAN HAYATI (1–7) ---------- */
+{
+  topik:"Faktor Keanekaragaman Hayati",
+  stimulus:"Indonesia terletak di antara dua benua dan dua samudra, memiliki iklim tropis dengan curah hujan tinggi, serta terdiri atas ribuan pulau yang terisolasi secara geografis.",
+  q:"Berdasarkan stimulus tersebut, faktor utama yang paling menentukan tingginya keanekaragaman hayati Indonesia adalah ...",
+  opts:["Letak astronomis yang dilalui garis khatulistiwa sehingga suhu stabil sepanjang tahun","Kombinasi posisi geografis, iklim tropis basah, dan isolasi pulau yang mendorong spesiasi","Luas wilayah laut yang lebih besar daripada daratan sehingga banyak spesies akuatik","Pengaruh angin muson yang membawa spesies dari Australia setiap tahun","Kepadatan penduduk yang rendah di sebagian besar pulau sehingga habitat tidak terganggu"],
+  ans:1,
+  exp:"Keanekaragaman hayati Indonesia tinggi karena kombinasi tiga faktor utama: (1) posisi geografis di antara dua benua (Asia–Australia) yang menjadi jalur persebaran flora-fauna; (2) iklim tropis basah yang mendukung produktivitas ekosistem; dan (3) isolasi pulau-pulau yang memicu spesiasi dan endemisme. Opsi A hanya menyebut satu faktor dan tidak menjelaskan mekanisme spesiasi. Opsi B paling komprehensif."
+},
+{
+  topik:"Faktor Keanekaragaman Hayati",
+  stimulus:"Di suatu wilayah gurun panas, vegetasi didominasi oleh tumbuhan xerofit berduri, hewan aktif pada malam hari, dan tingkat endemisme rendah.",
+  q:"Faktor pembatas yang paling dominan menyebabkan rendahnya keanekaragaman hayati di wilayah tersebut adalah ...",
+  opts:["Suhu ekstrem dan ketersediaan air yang sangat terbatas","Tingginya intensitas cahaya matahari sepanjang tahun","Rendahnya kandungan oksigen di udara","Tidak adanya migrasi satwa dari wilayah lain","Jenis tanah yang terlalu subur bagi tumbuhan tropis"],
+  ans:0,
+  exp:"Gurun panas dicirikan oleh defisit air yang ekstrem dan fluktuasi suhu harian yang besar. Kedua faktor ini menjadi pembatas utama bagi kehidupan sehingga hanya organisme xerofit dan nokturnal yang mampu bertahan. Rendahnya endemisme terjadi karena seleksi lingkungan yang keras membatasi radiasi adaptif."
+},
+{
+  topik:"Faktor Keanekaragaman Hayati",
+  stimulus:"Tabel berikut menunjukkan jumlah spesies endemik di beberapa pulau Indonesia:\nPulau | Jumlah Spesies Endemik\nKalimantan | 420\nSulawesi | 380\nPapua | 650\nJawa | 180\nSumatra | 210",
+  q:"Simpulan paling tepat berdasarkan tabel tersebut adalah ...",
+  opts:["Papua memiliki endemisme tertinggi karena luas wilayah dan isolasi geografis yang lama","Jawa memiliki endemisme terendah karena merupakan pulau terkecil","Kalimantan lebih kaya endemik daripada Papua karena hutan hujan tropisnya lebih luas","Sulawesi memiliki endemisme tinggi karena terletak di Paparan Sunda","Sumatra dan Jawa memiliki endemisme rendah karena keduanya terhubung oleh jembatan darat"],
+  ans:0,
+  exp:"Papua memiliki jumlah endemik tertinggi (650) karena kombinasi luas daratan yang besar, isolasi geografis yang panjang, dan sejarah biogeografi yang terpisah dari Paparan Sunda. Opsi B salah karena ukuran pulau bukan satu-satunya penentu. Opsi C salah karena Kalimantan justru lebih rendah dari Papua. Opsi D salah karena Sulawesi terletak di zona transisi, bukan Paparan Sunda."
+},
+{
+  topik:"Faktor Keanekaragaman Hayati",
+  stimulus:"Dua populasi burung yang semula satu spesies terpisah oleh terbentuknya selat laut selama ribuan tahun. Populasi A berkembang menjadi spesies baru dengan paruh panjang, populasi B tetap berparuh pendek.",
+  q:"Proses yang menjelaskan fenomena tersebut adalah ...",
+  opts:["Spesiasi alopatrik akibat isolasi geografis","Spesiasi simpatrik akibat poliploidi","Radiasi adaptif tanpa hambatan geografis","Seleksi buatan oleh manusia","Hibridisasi antara dua spesies berbeda"],
+  ans:0,
+  exp:"Spesiasi alopatrik terjadi ketika populasi terpisah oleh hambatan geografis (selat laut) sehingga aliran gen terputus. Dalam isolasi tersebut, mutasi dan seleksi alam bekerja mandiri pada masing-masing populasi hingga terjadi isolasi reproduktif. Ini adalah mekanisme utama terbentuknya endemisme di kepulauan."
+},
+{
+  topik:"Faktor Keanekaragaman Hayati",
+  q:"Perbandingan yang tepat antara keanekaragaman hayati hutan hujan tropis dan hutan musim (monsun) di Indonesia adalah ...",
+  opts:["Hutan hujan tropis memiliki stratifikasi tajuk lebih kompleks dan spesies lebih beragam karena curah hujan tinggi sepanjang tahun","Hutan musim lebih beragam karena mengalami periode kering yang memicu spesiasi","Keduanya memiliki keanekaragaman sama karena berada di iklim tropis","Hutan hujan tropis lebih miskin spesies karena tanahnya asam","Hutan musim memiliki endemisme lebih tinggi karena gugur daun setiap tahun"],
+  ans:0,
+  exp:"Hutan hujan tropis memiliki curah hujan tinggi merata sepanjang tahun sehingga mendukung stratifikasi tajuk yang kompleks (emergen, kanopi, subkanopi, semak, lantai hutan) dan relung ekologi yang lebih banyak. Hutan musim dengan periode kering memiliki lapisan tajuk lebih sederhana dan keanekaragaman lebih rendah."
+},
+{
+  topik:"Faktor Keanekaragaman Hayati",
+  stimulus:"Paparan Sunda (Sumatra, Jawa, Kalimantan, Bali) memiliki fauna yang mirip dengan Asia, sedangkan Paparan Sahul (Papua dan sekitarnya) memiliki fauna mirip Australia.",
+  q:"Faktor sejarah geologi yang paling menjelaskan pola tersebut adalah ...",
+  opts:["Koneksi daratan pada masa Pleistosen akibat penurunan muka laut","Letusan gunung berapi yang memisahkan kedua paparan","Perbedaan iklim antara kedua paparan sejak zaman es","Aktivitas manusia purba yang memindahkan satwa","Arus laut hangat yang membawa spesies dari Australia ke Papua"],
+  ans:0,
+  exp:"Pada masa Pleistosen, penurunan muka laut akibat glasiasi membuat Paparan Sunda dan Paparan Sahul terhubung dengan daratan benua masing-masing. Paparan Sunda menyatu dengan Asia sehingga faunanya bersifat Asiatik, sedangkan Paparan Sahul menyatu dengan Australia sehingga faunanya bersifat Australis. Garis Wallace dan Weber menandai batas persebaran tersebut."
+},
+{
+  topik:"Faktor Keanekaragaman Hayati", tka:true,
+  stimulus:"Data curah hujan tahunan dan jumlah spesies tumbuhan di empat tipe ekosistem:\nEkosistem | Curah Hujan (mm/th) | Jumlah Spesies\nHutan hujan | 2.800 | 320\nHutan musim | 1.500 | 180\nSabana | 900 | 75\nPadang rumput | 500 | 30",
+  q:"Berdasarkan data tersebut, hubungan yang paling tepat antara curah hujan dan keanekaragaman tumbuhan adalah ...",
+  opts:["Semakin tinggi curah hujan, semakin tinggi keanekaragaman tumbuhan hingga batas tertentu","Semakin rendah curah hujan, semakin tinggi keanekaragaman karena adaptasi lebih beragam","Curah hujan tidak berpengaruh terhadap keanekaragaman tumbuhan","Keanekaragaman tertinggi terjadi pada curah hujan sedang","Hubungan keduanya bersifat acak dan tidak dapat disimpulkan"],
+  ans:0,
+  exp:"Data menunjukkan tren positif: hutan hujan (2.800 mm) memiliki 320 spesies, sedangkan padang rumput (500 mm) hanya 30 spesies. Namun hubungan ini tidak linier tak terbatas—pada curah hujan sangat ekstrem, drainase dan pencucian hara dapat menurunkan produktivitas. Simpulan paling tepat adalah hubungan positif hingga batas optimal."
+},
+
+/* ---------- TOPIK 2: ZOOGEOGRAFI WALLACE (8–14) ---------- */
+{
+  topik:"Zoogeografi Wallace",
+  stimulus:"Garis Wallace memisahkan fauna Asiatik di sisi barat (Sumatra, Jawa, Kalimantan, Bali) dari fauna Australis di sisi timur (Sulawesi, Lombok, Maluku, Papua).",
+  q:"Implikasi biogeografis paling penting dari Garis Wallace adalah ...",
+  opts:["Menjadi batas persebaran fauna mamalia darat Asiatik dan Australis","Menjadi batas persebaran semua jenis burung laut","Menunjukkan bahwa semua pulau di Indonesia memiliki fauna identik","Menjadi garis pemisah iklim tropis dan subtropis","Menandai batas paparan benua Asia dan Australia saat ini"],
+  ans:0,
+  exp:"Garis Wallace (dinamai dari Alfred Russel Wallace) merupakan batas zoogeografi yang memisahkan fauna Asiatik (mamalia besar seperti gajah, harimau, badak) dari fauna Australis (marsupial, monotremata). Garis ini melewati Selat Lombok dan Selat Makassar. Opsi E salah karena garis ini bukan batas paparan benua saat ini, melainkan batas persebaran fauna."
+},
+{
+  topik:"Zoogeografi Wallace",
+  stimulus:"Wilayah Wallacea meliputi Sulawesi, Maluku, Nusa Tenggara, dan pulau-pulau kecil di sekitarnya. Wilayah ini memiliki tingkat endemisme tinggi namun jumlah spesies per pulau relatif rendah.",
+  q:"Penjelasan paling tepat untuk pola tersebut adalah ...",
+  opts:["Isolasi geografis yang lama mendorong spesiasi endemik, tetapi luas pulau terbatas membatasi jumlah spesies","Wilayah Wallacea memiliki iklim yang tidak mendukung kehidupan","Tingkat kompetisi antarspesies sangat rendah sehingga spesies tidak berkembang","Wilayah ini baru terbentuk sehingga spesies belum sempat beradaptasi","Arus laut deras menghalangi masuknya spesies dari Asia dan Australia"],
+  ans:0,
+  exp:"Wallacea adalah zona transisi yang terisolasi cukup lama sehingga populasi terfragmentasi dan mengalami spesiasi alopatrik, menghasilkan banyak spesies endemik. Namun karena luas pulau-pulau relatif kecil, daya dukung dan keragaman habitat terbatas sehingga jumlah total spesies per pulau tidak setinggi di daratan benua. Ini adalah pola khas biogeografi pulau."
+},
+{
+  topik:"Zoogeografi Wallace",
+  stimulus:"Garis Weber terletak di sebelah timur Garis Wallace dan di sebelah barat Garis Lydekker. Garis ini dianggap sebagai batas keseimbangan fauna Asiatik dan Australis.",
+  q:"Perbedaan mendasar antara Garis Wallace dan Garis Weber adalah ...",
+  opts:["Garis Wallace adalah batas persebaran fauna Asiatik, sedangkan Garis Weber adalah batas keseimbangan fauna Asiatik–Australis","Garis Wallace membatasi flora, sedangkan Garis Weber membatasi fauna","Garis Wallace terletak di sebelah timur Garis Weber","Garis Weber hanya berlaku untuk fauna laut","Garis Wallace dan Weber memiliki posisi yang sama persis"],
+  ans:0,
+  exp:"Garis Wallace menandai batas barat fauna Australis (atau batas timur fauna Asiatik), melewati Selat Lombok dan Selat Makassar. Garis Weber terletak lebih ke timur dan dianggap sebagai garis keseimbangan (50:50) antara fauna Asiatik dan Australis. Garis Lydekker berada lebih ke timur lagi, menandai batas barat fauna Australis yang sebenarnya."
+},
+{
+  topik:"Zoogeografi Wallace", tka:true,
+  stimulus:"Penelitian zoogeografi mammalia di Indonesia menunjukkan:\n- Pulau Bali dan Lombok: fauna tikus mirip, tetapi fauna kelelawar berbeda.\n- Sulawesi: memiliki fauna campuran Asiatik dan Australis dengan endemisme tinggi (misalnya anoa, babirusa, tarsius).\n- Maluku: fauna kelelawar buah lebih mirip Papua daripada Sulawesi.",
+  q:"Interpretasi paling tepat terhadap data tersebut adalah ...",
+  opts:["Garis Wallace tidak berlaku universal untuk semua takson; batas persebaran dapat berbeda antar kelompok fauna","Semua fauna di Indonesia mengikuti satu garis batas yang sama","Sulawesi sepenuhnya termasuk zona Australis karena memiliki anoa","Kelelawar buah di Maluku berasal dari Sulawesi, bukan Papua","Bali dan Lombok memiliki fauna identik untuk semua jenis"],
+  ans:0,
+  exp:"Data menunjukkan bahwa Garis Wallace berlaku untuk mamalia darat tertentu (tikus), tetapi tidak untuk kelelawar yang mampu terbang melintasi laut. Sulawesi memiliki fauna campuran karena posisinya di zona transisi. Ini menunjukkan bahwa batas zoogeografi bersifat takson-spesifik, bukan satu garis universal untuk semua organisme."
+},
+{
+  topik:"Zoogeografi Wallace",
+  q:"Fauna berikut yang termasuk khas wilayah Australis (Papua) adalah ...",
+  opts:["Kanguru pohon, kasuari, dan cenderawasih","Gajah, harimau, dan badak bercula satu","Anoa, babirusa, dan tarsius","Orangutan, bekantan, dan proboscis","Komodo, kuda laut, dan penyu hijau"],
+  ans:0,
+  exp:"Papua termasuk Paparan Sahul yang terhubung dengan Australia, sehingga faunanya bersifat Australis: marsupial (kanguru pohon), ratite (kasuari), dan burung cenderawasih. Opsi B adalah fauna Asiatik (Paparan Sunda). Opsi C adalah fauna endemik Sulawesi (Wallacea). Opsi D adalah fauna Asiatik. Opsi E adalah fauna yang tersebar luas, bukan khas Australis."
+},
+{
+  topik:"Zoogeografi Wallace",
+  q:"Mengapa Sulawesi sering disebut sebagai 'laboratorium alam' biogeografi?",
+  opts:["Karena posisinya di zona transisi Wallacea yang memiliki fauna campuran Asiatik–Australis dan endemisme tinggi","Karena seluruh faunanya berasal dari Australia","Karena tidak memiliki spesies endemik sehingga mudah dipelajari","Karena terhubung langsung dengan Paparan Sunda dan Sahul","Karena iklimnya sama dengan Australia"],
+  ans:0,
+  exp:"Sulawesi terletak di Wallacea, zona transisi antara Paparan Sunda dan Sahul. Faunanya merupakan campuran unsur Asiatik (misalnya tarsius) dan Australis (misalnya anoa yang berkerabat dengan bovid Asia-Australis), serta memiliki endemisme tinggi akibat isolasi. Kombinasi ini menjadikannya laboratorium alami untuk mempelajari evolusi dan biogeografi."
+},
+{
+  topik:"Zoogeografi Wallace",
+  q:"Pernyataan yang tepat mengenai hubungan antara Garis Wallace dan keanekaragaman hayati Indonesia adalah ...",
+  opts:["Garis Wallace membantu menjelaskan mengapa fauna di Bali berbeda dengan di Lombok meskipun jaraknya dekat","Garis Wallace menunjukkan bahwa semua pulau di Indonesia memiliki fauna yang sama","Garis Wallace membatasi persebaran flora tropis di Indonesia","Garis Wallace terletak di sebelah timur Papua","Garis Wallace hanya berlaku untuk fauna laut dalam"],
+  ans:0,
+  exp:"Bali dan Lombok berjarak hanya sekitar 35 km, tetapi dipisahkan oleh Garis Wallace. Bali memiliki fauna Asiatik (misalnya macan tutul, babi hutan), sedangkan Lombok memiliki fauna Australis (misalnya kakatua, burung pemakan madu). Perbedaan ini menjadi bukti kuat pengaruh sejarah geologi dan isolasi terhadap persebaran fauna."
+},
+
+/* ---------- TOPIK 3: KARAKTERISTIK BIOMA DUNIA (15–22) ---------- */
+{
+  topik:"Bioma Dunia",
+  stimulus:"Bioma A memiliki pohon berdaun lebar, tajuk rapat, curah hujan >2.000 mm/tahun, dan keanekaragaman spesies sangat tinggi. Bioma B didominasi rumput tinggi, pohon jarang, dan mengalami musim kering yang jelas.",
+  q:"Bioma A dan B secara berurutan adalah ...",
+  opts:["Hutan hujan tropis dan sabana tropis","Hutan gugur dan padang rumput","Taiga dan tundra","Hutan hujan tropis dan gurun","Hutan musim dan stepa"],
+  ans:0,
+  exp:"Ciri bioma A (curah hujan sangat tinggi, tajuk rapat, keanekaragaman tinggi) adalah hutan hujan tropis. Bioma B (rumput tinggi, pohon jarang, musim kering jelas) adalah sabana tropis. Sabana terbentuk pada wilayah dengan curah hujan 500–1.500 mm dan musim kering yang tegas."
+},
+{
+  topik:"Bioma Dunia",
+  q:"Ciri pembeda utama antara bioma taiga dan tundra adalah ...",
+  opts:["Taiga didominasi pohon konifer, sedangkan tundra didominasi lumut dan semak rendah","Taiga berada di lintang rendah, sedangkan tundra di lintang tinggi","Taiga memiliki curah hujan lebih rendah daripada tundra","Tundra memiliki pohon tinggi, sedangkan taiga tidak","Taiga hanya terdapat di belahan bumi selatan"],
+  ans:0,
+  exp:"Taiga (hutan boreal) didominasi pohon konifer seperti pinus, cemara, dan larch, terletak di lintang tinggi dengan musim dingin panjang. Tundra berada lebih ke utara, memiliki lapisan tanah beku permanen (permafrost), dan vegetasinya berupa lumut, liken, dan semak pendek karena suhu terlalu dingin untuk pertumbuhan pohon."
+},
+{
+  topik:"Bioma Dunia",
+  q:"Bioma gurun panas dan gurun dingin memiliki persamaan karakteristik ...",
+  opts:["Curah hujan sangat rendah dan vegetasi didominasi tanaman xerofit","Suhu rata-rata tahunan tinggi sepanjang tahun","Tanah yang subur dan kaya humus","Keanekaragaman hayati yang sangat tinggi","Dominasi pohon berdaun lebar"],
+  ans:0,
+  exp:"Baik gurun panas (Sahara, Arab) maupun gurun dingin (Gobi, Patagonia) memiliki curah hujan sangat rendah. Vegetasi yang mampu bertahan adalah xerofit (tumbuhan yang beradaptasi terhadap kekeringan), seperti kaktus, semak berduri, dan tumbuhan sukulen. Perbedaannya terletak pada rezim suhu: gurun panas memiliki suhu ekstrem tinggi, gurun dingin memiliki musim dingin yang sangat dingin."
+},
+{
+  topik:"Bioma Dunia", tka:true,
+  stimulus:"Data rata-rata suhu dan curah hujan empat bioma:\nBioma | Suhu (°C) | Curah Hujan (mm)\nTundra | -10 | 250\nTaiga | 3 | 600\nHutan Gugur | 12 | 1.200\nHutan Hujan Tropis | 26 | 2.500",
+  q:"Kesimpulan yang paling tepat dari data tersebut adalah ...",
+  opts:["Terdapat korelasi positif antara suhu, curah hujan, dan kompleksitas bioma","Bioma dengan suhu terendah memiliki curah hujan tertinggi","Curah hujan tidak berhubungan dengan tipe bioma","Hutan gugur memiliki suhu lebih tinggi daripada hutan hujan tropis","Tundra memiliki produktivitas primer tertinggi"],
+  ans:0,
+  exp:"Data menunjukkan pola: semakin tinggi suhu dan curah hujan, semakin kompleks bioma (dari tundra ke hutan hujan tropis). Namun ini adalah korelasi, bukan hubungan kausal tunggal; faktor lain seperti tanah dan garis lintang juga berperan. Opsi B salah karena tundra memiliki curah hujan terendah. Opsi E salah karena produktivitas tundra sangat rendah."
+},
+{
+  topik:"Bioma Dunia",
+  q:"Bioma chaparral (mediterania) khas dijumpai pada wilayah dengan ...",
+  opts:["Musim panas kering dan musim dingin basah","Musim panas basah dan musim dingin kering","Curah hujan merata sepanjang tahun","Suhu di bawah titik beku sepanjang tahun","Curah hujan sangat tinggi >3.000 mm/tahun"],
+  ans:0,
+  exp:"Chaparral atau bioma mediterania memiliki pola iklim khas: musim panas yang kering dan panas, serta musim dingin yang basah dan sejuk. Vegetasinya berupa semak dan pohon kecil berdaun keras (sklerofil) yang tahan kekeringan, seperti oak dan pinus. Bioma ini terdapat di California, Chile tengah, Afrika Selatan, Australia barat daya, dan cekungan Mediterania."
+},
+{
+  topik:"Bioma Dunia",
+  q:"Sabana tropis memiliki peran ekologis penting karena ...",
+  opts:["Menjadi habitat bagi megafauna herbivora dan predator besar serta mendukung migrasi musiman","Menyimpan karbon lebih banyak daripada hutan hujan tropis","Memiliki curah hujan lebih tinggi daripada hutan hujan tropis","Didominasi oleh pohon konifer yang tahan api","Terbentuk pada wilayah dengan suhu rendah sepanjang tahun"],
+  ans:0,
+  exp:"Sabana tropis (misalnya di Afrika Timur, Brasil, Australia utara) mendukung populasi besar herbivora (zebra, wildebeest, gajah) dan predator (singa, cheetah). Pola musim hujan-kering memicu migrasi musiman yang menjadi fenomena ekologis penting. Sabana juga rentan terhadap kebakaran alami yang membantu mempertahankan struktur vegetasi."
+},
+{
+  topik:"Bioma Dunia",
+  q:"Perbedaan antara stepa dan padang rumput tropis (sabana) terletak pada ...",
+  opts:["Stepa berada di zona beriklim sedang dengan curah hujan rendah, sedangkan sabana berada di zona tropis dengan musim kering basah bergantian","Stepa memiliki pohon tinggi, sedangkan sabana tidak memiliki pohon","Sabana memiliki curah hujan lebih rendah daripada stepa","Stepa hanya terdapat di belahan bumi selatan","Sabana didominasi lumut, sedangkan stepa didominasi kaktus"],
+  ans:0,
+  exp:"Stepa adalah padang rumput di zona beriklim sedang (misalnya stepa Eurasia, prairie Amerika Utara) dengan curah hujan rendah dan suhu musiman ekstrem. Sabana berada di zona tropis dengan pola musim hujan dan kering yang jelas, serta biasanya memiliki pohon yang tersebar jarang."
+},
+{
+  topik:"Bioma Dunia",
+  q:"Bioma hutan gugur (deciduous forest) menggugurkan daunnya pada musim dingin. Keuntungan adaptif utama dari perilaku tersebut adalah ...",
+  opts:["Mengurangi kehilangan air dan kerusakan akibat suhu beku ketika fotosintesis tidak efisien","Meningkatkan penyerapan air tanah pada musim dingin","Menarik lebih banyak serangga penyerbuk","Mempercepat pertumbuhan batang pada musim dingin","Mengurangi kompetisi cahaya dengan tumbuhan bawah"],
+  ans:0,
+  exp:"Pada musim dingin, suhu rendah dan cahaya matahari terbatas sehingga fotosintesis tidak efisien. Menggugurkan daun mengurangi transpirasi (kehilangan air) dan mencegah kerusakan jaringan akibat pembekuan. Strategi ini memungkinkan pohon berhemat energi hingga musim semi tiba."
+},
+
+/* ---------- TOPIK 4: KONSERVASI IN SITU & EX SITU (23–29) ---------- */
+{
+  topik:"Konservasi",
+  stimulus:"Pemerintah menetapkan Taman Nasional Ujung Kulon sebagai kawasan perlindungan badak Jawa. Di sisi lain, pemerintah juga membangun suaka margasatwa dan kebun binatang untuk spesies yang terancam.",
+  q:"Pernyataan yang tepat mengenai kedua pendekatan konservasi tersebut adalah ...",
+  opts:["Taman Nasional merupakan konservasi in situ, sedangkan kebun binatang merupakan konservasi ex situ","Keduanya merupakan konservasi in situ","Taman Nasional merupakan konservasi ex situ, sedangkan kebun binatang in situ","Keduanya merupakan konservasi ex situ","Taman Nasional bukan bagian dari konservasi"],
+  ans:0,
+  exp:"Konservasi in situ adalah pelestarian spesies di habitat aslinya, seperti taman nasional, cagar alam, dan suaka margasatwa. Konservasi ex situ adalah pelestarian di luar habitat asli, seperti kebun binatang, kebun raya, bank gen, dan pusat penangkaran. Ujung Kulon adalah contoh in situ untuk badak Jawa."
+},
+{
+  topik:"Konservasi",
+  q:"Kelebihan utama konservasi ex situ dibandingkan in situ adalah ...",
+  opts:["Memungkinkan pengelolaan intensif dan penyelamatan spesies yang populasinya sangat kritis","Menjaga proses ekologis alami secara utuh","Mencegah semua bentuk penyakit dan predator","Tidak memerlukan biaya perawatan","Dapat dilakukan di mana saja tanpa memperhatikan syarat habitat"],
+  ans:0,
+  exp:"Konservasi ex situ memungkinkan pengelolaan intensif (pemberian pakan, kesehatan, pengendalian iklim) sehingga cocok untuk spesies yang populasinya sangat kecil atau habitat aslinya telah rusak parah. Namun kelemahannya adalah hilangnya proses ekologis alami dan risiko domestikasi. Opsi B justru merupakan kelebihan in situ."
+},
+{
+  topik:"Konservasi", tka:true,
+  stimulus:"Data populasi badak Jawa di Taman Nasional Ujung Kulon:\nTahun | Populasi\n2018 | 68\n2020 | 72\n2022 | 76\n2024 | 82\n2026 | 85\nNamun, seluruh populasi terkonsentrasi di satu kawasan yang rentan terhadap letusan gunung berapi dan tsunami.",
+  q:"Rekomendasi kebijakan konservasi paling tepat berdasarkan data tersebut adalah ...",
+  opts:["Mengembangkan populasi cadangan (ex situ) di lokasi lain yang aman untuk mengurangi risiko kepunahan massal","Membiarkan populasi tumbuh secara alami tanpa intervensi","Memindahkan seluruh badak ke kebun binatang untuk permanen","Membuka kawasan Ujung Kulon untuk pariwisata massal","Menghentikan program pemantauan karena populasi sudah meningkat"],
+  ans:0,
+  exp:"Meskipun populasi menunjukkan tren meningkat, konsentrasi seluruh individu di satu kawasan menciptakan risiko katastrofik (letusan Anak Krakatau, tsunami, wabah penyakit). Strategi yang tepat adalah mengembangkan populasi cadangan di habitat alternatif yang aman melalui konservasi ex situ atau translokasi terencana, sesuai amanat UU No. 5/1990 tentang perlindungan sistem penyangga kehidupan dan pengawetan keanekaragaman jenis."
+},
+{
+  topik:"Konservasi",
+  q:"Kawasan Suaka Margasatwa dan Cagar Alam termasuk kategori konservasi ...",
+  opts:["In situ karena melindungi spesies di habitat aslinya","Ex situ karena spesies dipindahkan ke luar habitat","In situ karena hanya melindungi flora","Ex situ karena tidak melibatkan ekosistem alami","Bukan konservasi karena tidak ada campur tangan manusia"],
+  ans:0,
+  exp:"Suaka margasatwa dan cagar alam adalah kawasan konservasi in situ. Suaka margasatwa bertujuan melindungi satwa tertentu beserta habitatnya, sedangkan cagar alam melindungi ekosistem secara keseluruhan agar proses alami tetap berlangsung. Keduanya berada di habitat asli dan dikelola oleh negara."
+},
+{
+  topik:"Konservasi",
+  q:"Tantangan utama konservasi in situ di Indonesia adalah ...",
+  opts:["Konflik tata guna lahan dan tekanan pembangunan di sekitar kawasan konservasi","Kurangnya spesies endemik di kawasan konservasi","Terlalu banyaknya kawasan konservasi yang saling tumpang tindih","Tidak adanya dukungan hukum untuk konservasi in situ","Semua kawasan konservasi berada di luar habitat asli"],
+  ans:0,
+  exp:"Tantangan utama in situ adalah tekanan pembangunan: perluasan perkebunan, pertambangan, pemukiman, dan infrastruktur di sekitar kawasan konservasi. Hal ini dapat menyebabkan fragmentasi habitat, konflik satwa-manusia, dan perburuan. UU No. 5/1990 mengamanatkan perlindungan sistem penyangga kehidupan, tetapi implementasinya sering berbenturan dengan kepentingan ekonomi."
+},
+{
+  topik:"Konservasi",
+  q:"Kebun raya dan bank gen merupakan bentuk konservasi ex situ yang berperan penting dalam ...",
+  opts:["Menyimpan keanekaragaman genetik tumbuhan untuk penelitian, pemuliaan, dan restorasi","Melindungi ekosistem hutan secara utuh tanpa campur tangan","Mempertahankan proses evolusi alami di habitat asli","Mencegah semua spesies dari kepunahan di alam liar","Menggantikan fungsi taman nasional"],
+  ans:0,
+  exp:"Kebun raya dan bank gen menyimpan koleksi tumbuhan hidup dan material genetik (biji, kultur jaringan) yang berfungsi sebagai cadangan untuk penelitian, pemuliaan, dan restorasi ekosistem. Mereka bukan pengganti taman nasional, tetapi komplemen penting dalam strategi konservasi terpadu."
+},
+{
+  topik:"Konservasi",
+  q:"Berdasarkan UU No. 5 Tahun 1990, kegiatan konservasi sumber daya alam hayati dan ekosistemnya meliputi tiga aspek, yaitu ...",
+  opts:["Perlindungan sistem penyangga kehidupan, pengawetan keanekaragaman jenis dan ekosistem, serta pemanfaatan secara lestari","Penebangan, penanaman, dan pemasaran","Perburuan, perdagangan, dan pemeliharaan","Eksploitasi, ekspor, dan impor","Pembangunan, perluasan, dan alih fungsi"],
+  ans:0,
+  exp:"Pasal 3 UU No. 5/1990 menyebutkan bahwa konservasi sumber daya alam hayati dan ekosistemnya dilakukan melalui tiga kegiatan: (1) perlindungan sistem penyangga kehidupan; (2) pengawetan keanekaragaman jenis dan ekosistem; dan (3) pemanfaatan secara lestari sumber daya alam hayati dan ekosistemnya."
+},
+
+/* ---------- TOPIK 5: SEBARAN FLORA & FAUNA INDONESIA (30–37) ---------- */
+{
+  topik:"Sebaran Flora & Fauna",
+  stimulus:"Indonesia memiliki tiga zona persebaran fauna: Asiatik (Paparan Sunda), Australis (Paparan Sahul), dan Wallacea (zona transisi).",
+  q:"Wilayah yang termasuk zona Asiatik adalah ...",
+  opts:["Sumatra, Jawa, Kalimantan, dan Bali","Sulawesi, Maluku, dan Nusa Tenggara","Papua dan kepulauan Aru","Timor Leste dan Australia utara","Seluruh Indonesia bagian timur"],
+  ans:0,
+  exp:"Zona Asiatik (Paparan Sunda) meliputi Sumatra, Jawa, Kalimantan, dan Bali. Faunanya mirip dengan daratan Asia: gajah, harimau, badak, orangutan, dan burung merak. Zona Australis meliputi Papua dan sekitarnya. Wallacea adalah zona transisi di antara keduanya."
+},
+{
+  topik:"Sebaran Flora & Fauna",
+  q:"Flora endemik Rafflesia arnoldii dan Amorphophallus titanum banyak dijumpai di ...",
+  opts:["Sumatra dan Kalimantan","Papua dan Maluku","Jawa dan Bali","Nusa Tenggara","Sulawesi Utara"],
+  ans:0,
+  exp:"Rafflesia arnoldii (bunga terbesar di dunia) dan Amorphophallus titanum (bunga bangkai) merupakan flora endemik Sumatra. Keduanya tumbuh di hutan hujan tropis dataran rendah. Rafflesia juga ditemukan di Kalimantan, tetapi pusat keanekaragamannya di Sumatra."
+},
+{
+  topik:"Sebaran Flora & Fauna",
+  q:"Fauna endemik yang hanya ditemukan di Sulawesi adalah ...",
+  opts:["Anoa, babirusa, dan tarsius","Orangutan, bekantan, dan owa","Kanguru pohon, kasuari, dan cenderawasih","Komodo, kakatua, dan maleo","Gajah sumatra, harimau sumatra, dan badak jawa"],
+  ans:0,
+  exp:"Anoa (Bubalus depressicornis), babirusa (Babyrousa babyrussa), dan tarsius (Tarsius spp.) adalah fauna endemik Sulawesi. Sulawesi terletak di Wallacea sehingga memiliki campuran fauna Asiatik dan Australis dengan tingkat endemisme tinggi. Opsi B fauna Asiatik, C fauna Australis, D fauna Wallacea/Nusa Tenggara, E fauna Asiatik."
+},
+{
+  topik:"Sebaran Flora & Fauna", tka:true,
+  stimulus:"Tabel sebaran jenis tumbuhan obat di tiga zona:\nZona | Jumlah Spesies Obat | Spesies Endemik\nPaparan Sunda | 1.200 | 180\nWallacea | 850 | 320\nPaparan Sahul | 950 | 280",
+  q:"Interpretasi paling tepat berdasarkan tabel tersebut adalah ...",
+  opts:["Wallacea memiliki proporsi endemik tertinggi meskipun jumlah spesies obat lebih sedikit","Paparan Sunda memiliki endemisme tertinggi karena jumlah spesies obat terbanyak","Paparan Sahul memiliki keanekaragaman obat terendah","Jumlah spesies obat berbanding lurus dengan jumlah endemik","Tidak ada spesies obat endemik di Wallacea"],
+  ans:0,
+  exp:"Proporsi endemik Wallacea = 320/850 ≈ 37,6%, lebih tinggi dari Paparan Sunda (180/1.200 = 15%) dan Paparan Sahul (280/950 ≈ 29,5%). Meskipun jumlah total spesies obat di Wallacea lebih sedikit, isolasi geografisnya menghasilkan proporsi endemisme yang lebih tinggi. Ini mendukung pentingnya Wallacea sebagai prioritas konservasi."
+},
+{
+  topik:"Sebaran Flora & Fauna",
+  q:"Hutan bakau (mangrove) di Indonesia banyak tersebar di wilayah pesisir ...",
+  opts:["Sumatra timur, Kalimantan timur, dan Papua selatan","Jawa tengah dan Bali selatan","Sulawesi tengah dan Maluku utara","Nusa Tenggara timur dan Timor Leste","Papua pegunungan tengah"],
+  ans:0,
+  exp:"Hutan mangrove Indonesia terkonsentrasi di pesisir timur Sumatra, Kalimantan, dan Papua selatan karena terdapat muara sungai besar dengan sedimen tinggi dan gelombang relatif tenang. Mangrove berperan sebagai penyangga pantai, habitat nursery ikan, dan penyerap karbon biru."
+},
+{
+  topik:"Sebaran Flora & Fauna",
+  q:"Komodo (Varanus komodoensis) merupakan fauna endemik yang dilindungi dan hanya ditemukan di ...",
+  opts:["Pulau Komodo, Rinca, Flores, dan Padar","Pulau Bali dan Lombok","Pulau Sulawesi dan Maluku","Pulau Papua dan Aru","Pulau Jawa dan Sumatra"],
+  ans:0,
+  exp:"Komodo hanya ditemukan secara alami di Taman Nasional Komodo (Pulau Komodo, Rinca, Padar) dan beberapa area di Flores barat. Spesies ini termasuk dalam IUCN Red List kategori Endangered (EN) dan dilindungi oleh Permen LHK. Populasinya rentan terhadap perubahan habitat dan konflik dengan manusia."
+},
+{
+  topik:"Sebaran Flora & Fauna",
+  q:"Pola persebaran flora di Indonesia dari barat ke timur menunjukkan ...",
+  opts:["Perubahan dari hutan hujan tropis dataran rendah ke hutan musim, sabana, dan hutan pegunungan","Perubahan dari hutan konifer ke hutan hujan tropis","Keseragaman jenis di semua wilayah","Dominasi tumbuhan gurun di seluruh Nusa Tenggara","Tidak ada pola yang jelas"],
+  ans:0,
+  exp:"Dari barat (Sumatra, Kalimantan) ke timur (Nusa Tenggara, Maluku, Papua), curah hujan cenderung menurun dan musim kering semakin panjang. Pola vegetasi berubah dari hutan hujan tropis dataran rendah → hutan musim → sabana → padang rumput, dengan variasi lokal akibat topografi dan tanah."
+},
+{
+  topik:"Sebaran Flora & Fauna",
+  q:"Mengapa Papua memiliki banyak spesies flora dan fauna endemik?",
+  opts:["Karena isolasi geografis yang lama, topografi beragam, dan luas daratan yang besar","Karena terhubung langsung dengan Asia melalui jembatan darat","Karena iklimnya sama dengan Eropa","Karena tidak ada aktivitas manusia di Papua","Karena tanahnya didominasi batuan vulkanik"],
+  ans:0,
+  exp:"Papua terisolasi secara geografis selama jutaan tahun, memiliki topografi beragam (pegunungan tinggi, dataran rendah, rawa), dan luas daratan yang besar. Kombinasi ini menciptakan banyak relung ekologi dan mendorong spesiasi alopatrik, menghasilkan endemisme tinggi (misalnya cenderawasih, kanguru pohon, dan berbagai anggrek)."
+},
+
+/* ---------- TOPIK 6: DAMPAK KERUSAKAN LINGKUNGAN (38–45) ---------- */
+{
+  topik:"Dampak Kerusakan Lingkungan",
+  stimulus:"Data BPS menunjukkan deforestasi netto Indonesia pada 2024 mencapai 175.437,7 hektare, meningkat dari 121.103,5 hektare pada 2023.",
+  q:"Dampak langsung yang paling mungkin terjadi akibat peningkatan deforestasi tersebut terhadap keanekaragaman hayati adalah ...",
+  opts:["Fragmentasi habitat dan penurunan populasi spesies yang bergantung pada hutan","Peningkatan populasi semua spesies karena terbukanya lahan baru","Meningkatnya keanekaragaman karena masuknya spesies invasif","Berkurangnya erosi tanah karena akar pohon hilang","Meningkatnya cadangan karbon karena pohon ditebang"],
+  ans:0,
+  exp:"Deforestasi menyebabkan hilangnya habitat, fragmentasi populasi, dan penurunan konektivitas ekologis. Spesies yang membutuhkan area jelajah luas (harimau, orangutan, gajah) akan terdampak paling parah. Fragmentasi juga meningkatkan risiko inbreeding dan kepunahan lokal. Opsi D salah karena hilangnya pohon justru meningkatkan erosi."
+},
+{
+  topik:"Dampak Kerusakan Lingkungan", tka:true,
+  stimulus:"Sebuah kawasan gambut seluas 10.000 ha dikonversi menjadi perkebunan monokultur. Data menunjukkan:\n- Keanekaragaman tumbuhan turun 70%\n- Emisi CO₂ meningkat 3 kali lipat\n- Frekuensi kebakaran meningkat 4 kali lipat\n- Populasi burung endemik turun 60%",
+  q:"Evaluasi kebijakan yang paling tepat berdasarkan data tersebut adalah ...",
+  opts:["Konversi gambut harus dihentikan dan dilakukan restorasi hidrologi untuk memulihkan fungsi ekologis","Konversi harus diperluas karena meningkatkan ekonomi","Kebakaran dibiarkan karena merupakan proses alami","Penurunan burung tidak perlu dikhawatirkan karena bukan spesies dilindungi","Emisi CO₂ tidak berkaitan dengan konversi gambut"],
+  ans:0,
+  exp:"Data menunjukkan dampak ekologis yang parah: penurunan keanekaragaman, lonjakan emisi, kebakaran, dan penurunan populasi endemik. Kebijakan yang tepat adalah menghentikan konversi, melakukan restorasi hidrologi (rewetting), dan menegakkan perlindungan gambut sesuai regulasi. Ini sejalan dengan prinsip pembangunan berkelanjutan dan komitmen iklim Indonesia."
+},
+{
+  topik:"Dampak Kerusakan Lingkungan",
+  q:"Pencemaran air akibat limbah industri dan pertanian dapat menyebabkan ...",
+  opts:["Eutrofikasi, penurunan oksigen terlarut, dan kematian ikan","Peningkatan keanekaragaman ikan karena nutrisi bertambah","Penurunan suhu air secara signifikan","Peningkatan populasi alga yang menguntungkan semua spesies","Pemurnian air secara alami"],
+  ans:0,
+  exp:"Limbah kaya nitrogen dan fosfor dari pertanian dan domestik memicu eutrofikasi (pengayaan nutrien berlebih). Ledakan alga menutupi permukaan air, menghalangi cahaya, dan ketika alga mati, dekomposisi mikroba menghabiskan oksigen terlarut (hipoksia), menyebabkan kematian massal ikan dan biota air."
+},
+{
+  topik:"Dampak Kerusakan Lingkungan",
+  q:"Perubahan iklim dapat memperparah kerusakan lingkungan di Indonesia melalui ...",
+  opts:["Peningkatan frekuensi cuaca ekstrem, kenaikan muka laut, dan pergeseran musim","Penurunan suhu global yang seragam","Berkurangnya intensitas badai tropis","Stabilnya pola curah hujan sepanjang tahun","Hilangnya seluruh gunung berapi"],
+  ans:0,
+  exp:"Perubahan iklim menyebabkan kenaikan suhu, perubahan pola curah hujan, kenaikan muka laut, dan peningkatan frekuensi cuaca ekstrem (banjir, kekeringan, badai). Dampaknya meliputi kerusakan ekosistem pesisir, gagal panen, dan penurunan keanekaragaman hayati. Indonesia sebagai negara kepulauan sangat rentan terhadap dampak ini."
+},
+{
+  topik:"Dampak Kerusakan Lingkungan",
+  q:"Kebakaran hutan dan lahan gambut di Indonesia berdampak transnasional karena ...",
+  opts:["Asap yang dihasilkan melintasi batas negara dan mengganggu kesehatan serta transportasi","Api menjalar ke negara tetangga secara langsung","Hewan yang terbakar bermigrasi ke Malaysia","Air gambut mengalir ke Singapura","Tanah gambut berpindah ke Australia"],
+  ans:0,
+  exp:"Kebakaran gambut menghasilkan asap tebal yang dapat terbawa angin melintasi Selat Malaka ke Malaysia dan Singapura, menyebabkan polusi udara transnasional, gangguan penerbangan, dan masalah kesehatan (ISPA). Kebakaran gambut juga melepaskan emisi karbon dalam jumlah besar karena gambut menyimpan karbon selama ribuan tahun."
+},
+{
+  topik:"Dampak Kerusakan Lingkungan",
+  q:"Erosi tanah yang berlebihan akibat alih fungsi lahan menyebabkan ...",
+  opts:["Penurunan kesuburan tanah, sedimentasi sungai, dan pendangkalan waduk","Peningkatan kapasitas infiltrasi air","Peningkatan hasil pertanian secara berkelanjutan","Berkurangnya limpasan permukaan","Pemulihan kualitas air secara alami"],
+  ans:0,
+  exp:"Erosi menghilangkan lapisan tanah atas (topsoil) yang kaya humus, sehingga kesuburan menurun. Sedimen yang terbawa masuk ke sungai menyebabkan pendangkalan, meningkatkan risiko banjir, dan memperpendek umur waduk/DAS. Ini adalah dampak berantai dari deforestasi dan praktik pertanian yang tidak konservatif."
+},
+{
+  topik:"Dampak Kerusakan Lingkungan",
+  q:"Prinsip pembangunan berkelanjutan yang paling relevan untuk mengurangi dampak kerusakan lingkungan adalah ...",
+  opts:["Mengintegrasikan aspek ekonomi, sosial, dan lingkungan dalam setiap keputusan pembangunan","Mengutamakan pertumbuhan ekonomi tanpa batas","Menghentikan semua pembangunan untuk melindungi lingkungan","Mengeksploitasi sumber daya alam secepat mungkin","Mengabaikan kearifan lokal dalam pengelolaan lingkungan"],
+  ans:0,
+  exp:"Pembangunan berkelanjutan menyeimbangkan tiga pilar: ekonomi, sosial, dan lingkungan. Prinsip ini menekankan pemenuhan kebutuhan generasi sekarang tanpa mengorbankan kemampuan generasi mendatang. Implementasinya meliputi AMDAL, konservasi sumber daya, dan partisipasi masyarakat."
+},
+{
+  topik:"Dampak Kerusakan Lingkungan",
+  q:"Kerusakan terumbu karang akibat penangkapan ikan dengan bahan peledak dan pencemaran berdampak pada ...",
+  opts:["Penurunan keanekaragaman ikan dan terganggunya fungsi terumbu sebagai nursery ground","Peningkatan populasi ikan karang karena terumbu terbuka","Peningkatan kualitas air laut","Pemulihan ekosistem mangrove","Berkurangnya abrasi pantai"],
+  ans:0,
+  exp:"Terumbu karang adalah habitat nursery (asuhan) bagi banyak spesies ikan dan invertebrata. Kerusakan fisik akibat bom ikan dan pencemaran menghilangkan struktur habitat, menurunkan keanekaragaman, dan mengganggu rantai makanan laut. Dampak lanjutannya adalah penurunan hasil tangkapan nelayan dan kerentanan pantai terhadap abrasi."
+}
+];
+
+/* ============================================================
+   SOAL BENAR/SALAH (30)
+   ============================================================ */
+const BS = [
+{
+  topik:"Faktor Keanekaragaman Hayati",
+  statements:[
+    {t:"Indonesia memiliki keanekaragaman hayati tinggi karena terletak di antara dua benua dan dua samudra serta beriklim tropis.", a:true, e:"Benar. Posisi geografis dan iklim tropis basah mendukung produktivitas ekosistem dan persebaran spesies."},
+    {t:"Rendahnya keanekaragaman hayati di gurun disebabkan oleh curah hujan yang sangat rendah dan suhu ekstrem.", a:true, e:"Benar. Defisit air dan suhu ekstrem menjadi pembatas utama kehidupan."},
+    {t:"Isolasi geografis pulau-pulau di Indonesia menurunkan tingkat endemisme.", a:false, e:"Salah. Isolasi justru mendorong spesiasi alopatrik dan meningkatkan endemisme."}
+  ]
+},
+{
+  topik:"Faktor Keanekaragaman Hayati",
+  statements:[
+    {t:"Spesiasi alopatrik terjadi ketika populasi terpisah oleh hambatan geografis.", a:true, e:"Benar. Isolasi geografis memutus aliran gen dan memungkinkan divergensi."},
+    {t:"Hutan hujan tropis memiliki stratifikasi tajuk lebih sederhana daripada hutan musim.", a:false, e:"Salah. Hutan hujan tropis memiliki stratifikasi lebih kompleks karena curah hujan merata."},
+    {t:"Paparan Sunda dan Paparan Sahul pernah terhubung dengan daratan benua pada masa Pleistosen.", a:true, e:"Benar. Penurunan muka laut akibat glasiasi membuka jembatan darat."},
+    {t:"Keanekaragaman hayati hanya dipengaruhi oleh faktor iklim, bukan faktor geologi.", a:false, e:"Salah. Sejarah geologi (koneksi daratan, isolasi) juga berperan besar."}
+  ]
+},
+{
+  topik:"Faktor Keanekaragaman Hayati",
+  statements:[
+    {t:"Semakin tinggi curah hujan, keanekaragaman tumbuhan cenderung meningkat hingga batas optimal.", a:true, e:"Benar. Data menunjukkan korelasi positif, tetapi tidak linier tak terbatas."},
+    {t:"Gurun memiliki endemisme tinggi karena isolasi geografisnya.", a:false, e:"Salah. Gurun umumnya memiliki endemisme rendah karena seleksi lingkungan keras."},
+    {t:"Kombinasi iklim tropis dan isolasi pulau menjelaskan tingginya endemisme di Indonesia.", a:true, e:"Benar. Keduanya bekerja sinergis mendorong spesiasi."}
+  ]
+},
+{
+  topik:"Zoogeografi Wallace",
+  statements:[
+    {t:"Garis Wallace memisahkan fauna Asiatik dan Australis.", a:true, e:"Benar. Garis ini melewati Selat Lombok dan Selat Makassar."},
+    {t:"Garis Weber terletak di sebelah barat Garis Wallace.", a:false, e:"Salah. Garis Weber berada di sebelah timur Garis Wallace."},
+    {t:"Sulawesi memiliki fauna campuran Asiatik dan Australis karena posisinya di Wallacea.", a:true, e:"Benar. Sulawesi adalah zona transisi dengan endemisme tinggi."},
+    {t:"Kelelawar buah di Maluku lebih mirip dengan fauna Sulawesi daripada Papua.", a:false, e:"Salah. Data menunjukkan kelelawar buah Maluku selatan lebih mirip Papua."}
+  ]
+},
+{
+  topik:"Zoogeografi Wallace",
+  statements:[
+    {t:"Bali dan Lombok memiliki fauna yang sangat berbeda meskipun jaraknya dekat.", a:true, e:"Benar. Keduanya dipisahkan Garis Wallace."},
+    {t:"Garis Wallace berlaku sama persis untuk semua kelompok fauna.", a:false, e:"Salah. Batas persebaran bersifat takson-spesifik."},
+    {t:"Anoa dan babirusa adalah fauna endemik Sulawesi.", a:true, e:"Benar. Keduanya khas Wallacea."}
+  ]
+},
+{
+  topik:"Zoogeografi Wallace",
+  statements:[
+    {t:"Papua termasuk zona Australis karena terhubung dengan Paparan Sahul.", a:true, e:"Benar. Faunanya mirip Australia (marsupial, ratite)."},
+    {t:"Garis Lydekker terletak di sebelah barat Garis Weber.", a:false, e:"Salah. Garis Lydekker berada di sebelah timur Garis Weber."},
+    {t:"Wilayah Wallacea memiliki tingkat endemisme tinggi tetapi jumlah spesies per pulau relatif rendah.", a:true, e:"Benar. Isolasi mendorong spesiasi, luas pulau membatasi jumlah spesies."}
+  ]
+},
+{
+  topik:"Karakteristik Bioma Dunia",
+  statements:[
+    {t:"Bioma tundra didominasi oleh pohon konifer tinggi.", a:false, e:"Salah. Tundra didominasi lumut, liken, dan semak rendah; pohon konifer adalah ciri taiga."},
+    {t:"Sabana tropis memiliki musim kering yang jelas dan vegetasi rumput tinggi dengan pohon jarang.", a:true, e:"Benar. Sabana terbentuk pada curah hujan 500–1.500 mm dengan musim kering tegas."},
+    {t:"Chaparral memiliki musim panas kering dan musim dingin basah.", a:true, e:"Benar. Ini adalah ciri iklim mediterania."},
+    {t:"Hutan gugur menggugurkan daun untuk mengurangi kehilangan air pada musim dingin.", a:true, e:"Benar. Adaptasi terhadap suhu rendah dan cahaya terbatas."}
+  ]
+},
+{
+  topik:"Karakteristik Bioma Dunia",
+  statements:[
+    {t:"Bioma gurun panas dan gurun dingin sama-sama memiliki curah hujan sangat rendah.", a:true, e:"Benar. Keduanya defisit air, tetapi berbeda rezim suhu."},
+    {t:"Taiga memiliki keanekaragaman spesies lebih tinggi daripada hutan hujan tropis.", a:false, e:"Salah. Hutan hujan tropis jauh lebih beragam."},
+    {t:"Stepa terdapat di zona beriklim sedang, sedangkan sabana di zona tropis.", a:true, e:"Benar. Perbedaan utama terletak pada zona iklim dan pola musim."}
+  ]
+},
+{
+  topik:"Karakteristik Bioma Dunia",
+  statements:[
+    {t:"Data suhu dan curah hujan menunjukkan korelasi positif dengan kompleksitas bioma.", a:true, e:"Benar. Semakin tinggi suhu dan curah hujan, semakin kompleks bioma."},
+    {t:"Tundra memiliki produktivitas primer tertinggi di antara semua bioma.", a:false, e:"Salah. Produktivitas tundra sangat rendah karena suhu dingin dan musim tumbuh pendek."},
+    {t:"Hutan hujan tropis memiliki curah hujan >2.000 mm/tahun dan keanekaragaman tinggi.", a:true, e:"Benar. Ini ciri utamanya."}
+  ]
+},
+{
+  topik:"Konservasi",
+  statements:[
+    {t:"Taman nasional merupakan contoh konservasi in situ.", a:true, e:"Benar. Spesies dilindungi di habitat aslinya."},
+    {t:"Kebun binatang merupakan contoh konservasi in situ.", a:false, e:"Salah. Kebun binatang adalah ex situ (di luar habitat asli)."},
+    {t:"Konservasi ex situ cocok untuk spesies yang populasinya sangat kritis.", a:true, e:"Benar. Memungkinkan pengelolaan intensif."},
+    {t:"UU No. 5/1990 mengatur tiga aspek konservasi: perlindungan sistem penyangga kehidupan, pengawetan keanekaragaman jenis dan ekosistem, serta pemanfaatan lestari.", a:true, e:"Benar. Pasal 3 UU No. 5/1990."}
+  ]
+},
+{
+  topik:"Konservasi",
+  statements:[
+    {t:"Konsentrasi seluruh populasi badak Jawa di satu kawasan merupakan strategi konservasi yang aman.", a:false, e:"Salah. Konsentrasi menciptakan risiko katastrofik (bencana alam, wabah)."},
+    {t:"Suaka margasatwa dan cagar alam termasuk konservasi in situ.", a:true, e:"Benar. Keduanya berada di habitat asli."},
+    {t:"Bank gen dan kebun raya berperan menyimpan keanekaragaman genetik untuk restorasi.", a:true, e:"Benar. Fungsi utama ex situ."}
+  ]
+},
+{
+  topik:"Konservasi",
+  statements:[
+    {t:"Konflik tata guna lahan merupakan tantangan utama konservasi in situ di Indonesia.", a:true, e:"Benar. Tekanan pembangunan sekitar kawasan konservasi tinggi."},
+    {t:"Konservasi ex situ dapat menggantikan sepenuhnya fungsi ekologis taman nasional.", a:false, e:"Salah. Ex situ tidak menggantikan proses ekologis alami in situ."},
+    {t:"Permen LHK mengatur daftar jenis tumbuhan dan satwa yang dilindungi di Indonesia.", a:true, e:"Benar. Misalnya Permen LHK No. 106/2018."}
+  ]
+},
+{
+  topik:"Sebaran Flora & Fauna",
+  statements:[
+    {t:"Rafflesia arnoldii dan Amorphophallus titanum banyak dijumpai di Sumatra.", a:true, e:"Benar. Keduanya flora ikonik Sumatra."},
+    {t:"Komodo hanya ditemukan di Pulau Komodo, Rinca, Padar, dan Flores barat.", a:true, e:"Benar. Sebaran alaminya sangat terbatas."},
+    {t:"Zona Asiatik meliputi Sumatra, Jawa, Kalimantan, dan Bali.", a:true, e:"Benar. Faunanya mirip daratan Asia."},
+    {t:"Papua memiliki endemisme rendah karena terhubung dengan Australia.", a:false, e:"Salah. Justru isolasi lama menghasilkan endemisme tinggi."}
+  ]
+},
+{
+  topik:"Sebaran Flora & Fauna",
+  statements:[
+    {t:"Anoa, babirusa, dan tarsius adalah fauna endemik Sulawesi.", a:true, e:"Benar. Khas Wallacea."},
+    {t:"Hutan mangrove Indonesia terkonsentrasi di pesisir timur Sumatra, Kalimantan, dan Papua selatan.", a:true, e:"Benar. Muara sungai besar dengan sedimen tinggi."},
+    {t:"Pola persebaran flora dari barat ke timur Indonesia menunjukkan penurunan curah hujan dan perubahan vegetasi.", a:true, e:"Benar. Dari hutan hujan ke hutan musim dan sabana."}
+  ]
+},
+{
+  topik:"Sebaran Flora & Fauna",
+  statements:[
+    {t:"Papua memiliki banyak spesies endemik karena isolasi geografis, topografi beragam, dan luas daratan besar.", a:true, e:"Benar. Kombinasi ketiganya mendorong spesiasi."},
+    {t:"Cenderawasih dan kanguru pohon adalah fauna khas Papua.", a:true, e:"Benar. Fauna Australis."},
+    {t:"Semua pulau di Indonesia memiliki komposisi fauna yang sama.", a:false, e:"Salah. Terdapat perbedaan tegas antara zona Asiatik, Wallacea, dan Australis."}
+  ]
+},
+{
+  topik:"Dampak Kerusakan Lingkungan",
+  statements:[
+    {t:"Deforestasi menyebabkan fragmentasi habitat dan penurunan populasi spesies hutan.", a:true, e:"Benar. Hilangnya habitat dan konektivitas."},
+    {t:"Konversi gambut menjadi perkebunan monokultur meningkatkan keanekaragaman hayati.", a:false, e:"Salah. Data menunjukkan penurunan keanekaragaman hingga 70%."},
+    {t:"Kebakaran gambut melepaskan emisi karbon dalam jumlah besar.", a:true, e:"Benar. Gambut menyimpan karbon ribuan tahun."},
+    {t:"Eutrofikasi meningkatkan oksigen terlarut di perairan.", a:false, e:"Salah. Eutrofikasi justru menurunkan oksigen terlarut (hipoksia)."}
+  ]
+},
+{
+  topik:"Dampak Kerusakan Lingkungan",
+  statements:[
+    {t:"Deforestasi netto Indonesia pada 2024 mencapai 175.437,7 ha, meningkat dari 2023.", a:true, e:"Benar. Data BPS."},
+    {t:"Kebakaran hutan dan lahan gambut dapat menimbulkan polusi asap transnasional.", a:true, e:"Benar. Asap terbawa ke Malaysia dan Singapura."},
+    {t:"Erosi tanah meningkatkan kesuburan tanah secara berkelanjutan.", a:false, e:"Salah. Erosi menghilangkan topsoil yang subur."}
+  ]
+},
+{
+  topik:"Dampak Kerusakan Lingkungan",
+  statements:[
+    {t:"Kerusakan terumbu karang menurunkan fungsi nursery ground bagi ikan.", a:true, e:"Benar. Terumbu adalah habitat asuhan."},
+    {t:"Pembangunan berkelanjutan mengintegrasikan aspek ekonomi, sosial, dan lingkungan.", a:true, e:"Benar. Tiga pilar utama."},
+    {t:"Perubahan iklim tidak berdampak pada keanekaragaman hayati Indonesia.", a:false, e:"Salah. Perubahan iklim memperparah kerusakan ekosistem."}
+  ]
+},
+{
+  topik:"Faktor Keanekaragaman Hayati",
+  statements:[
+    {t:"Faktor sejarah geologi, seperti koneksi daratan pada masa Pleistosen, memengaruhi persebaran flora dan fauna.", a:true, e:"Benar. Paparan Sunda dan Sahul."},
+    {t:"Iklim tropis dengan curah hujan tinggi menurunkan produktivitas ekosistem.", a:false, e:"Salah. Justru meningkatkan produktivitas dan keanekaragaman."},
+    {t:"Isolasi pulau dapat meningkatkan endemisme tetapi juga meningkatkan risiko kepunahan.", a:true, e:"Benar. Populasi kecil rentan terhadap perubahan."}
+  ]
+},
+{
+  topik:"Zoogeografi Wallace",
+  statements:[
+    {t:"Garis Wallace dan Garis Weber merupakan batas zoogeografi yang penting di Indonesia.", a:true, e:"Benar. Keduanya menandai transisi fauna."},
+    {t:"Semua mamalia darat mampu menyeberangi laut sehingga Garis Wallace tidak berlaku.", a:false, e:"Salah. Mamalia darat non-terbang terbatas oleh laut."},
+    {t:"Wallacea meliputi Sulawesi, Maluku, dan Nusa Tenggara.", a:true, e:"Benar. Zona transisi."}
+  ]
+},
+{
+  topik:"Karakteristik Bioma Dunia",
+  statements:[
+    {t:"Bioma hutan hujan tropis memiliki curah hujan tinggi dan stratifikasi tajuk kompleks.", a:true, e:"Benar. Ciri utama."},
+    {t:"Bioma taiga didominasi pohon berdaun lebar yang menggugurkan daun.", a:false, e:"Salah. Taiga didominasi konifer (berdaun jarum)."},
+    {t:"Bioma gurun memiliki vegetasi xerofit yang tahan kekeringan.", a:true, e:"Benar. Adaptasi terhadap defisit air."}
+  ]
+},
+{
+  topik:"Konservasi",
+  statements:[
+    {t:"Konservasi in situ melindungi spesies di habitat aslinya.", a:true, e:"Benar. Contoh: taman nasional."},
+    {t:"Konservasi ex situ dilakukan di luar habitat asli.", a:true, e:"Benar. Contoh: kebun binatang, bank gen."},
+    {t:"Konservasi ex situ selalu lebih baik daripada in situ.", a:false, e:"Salah. Keduanya saling melengkapi; in situ mempertahankan proses ekologis."}
+  ]
+},
+{
+  topik:"Sebaran Flora & Fauna",
+  statements:[
+    {t:"Indonesia memiliki tiga zona fauna: Asiatik, Wallacea, dan Australis.", a:true, e:"Benar. Pembagian biogeografi utama."},
+    {t:"Bali termasuk zona Australis.", a:false, e:"Salah. Bali termasuk zona Asiatik."},
+    {t:"Lombok termasuk zona Wallacea/Australis karena dipisahkan Garis Wallace.", a:true, e:"Benar. Faunanya lebih mirip Australis."}
+  ]
+},
+{
+  topik:"Dampak Kerusakan Lingkungan",
+  statements:[
+    {t:"Pencemaran air dapat menyebabkan eutrofikasi dan kematian ikan.", a:true, e:"Benar. Hipoksia akibat dekomposisi alga."},
+    {t:"Alih fungsi lahan selalu meningkatkan keanekaragaman hayati.", a:false, e:"Salah. Justru sering menurunkan keanekaragaman."},
+    {t:"Restorasi hidrologi gambut dapat membantu memulihkan fungsi ekologis.", a:true, e:"Benar. Rewetting mencegah kebakaran dan emisi."}
+  ]
+},
+{
+  topik:"Faktor Keanekaragaman Hayati",
+  statements:[
+    {t:"Keanekaragaman hayati Indonesia dipengaruhi oleh posisi geografis, iklim, dan sejarah geologi.", a:true, e:"Benar. Ketiga faktor bekerja bersama."},
+    {t:"Semakin besar suatu pulau, semakin tinggi keanekaragaman spesiesnya (species-area relationship).", a:true, e:"Benar. Hubungan positif luas pulau dan jumlah spesies."},
+    {t:"Spesies endemik tidak rentan terhadap kepunahan karena hanya hidup di satu tempat.", a:false, e:"Salah. Endemik justru sangat rentan karena sebarannya terbatas."}
+  ]
+},
+{
+  topik:"Zoogeografi Wallace",
+  statements:[
+    {t:"Garis Wallace terletak di antara Bali dan Lombok.", a:true, e:"Benar. Melewati Selat Lombok."},
+    {t:"Fauna di Sulawesi sepenuhnya berasal dari Australia.", a:false, e:"Salah. Sulawesi memiliki campuran Asiatik dan Australis."},
+    {t:"Garis Weber dianggap sebagai batas keseimbangan fauna Asiatik dan Australis.", a:true, e:"Benar. Posisinya di antara Wallace dan Lydekker."}
+  ]
+},
+{
+  topik:"Karakteristik Bioma Dunia",
+  statements:[
+    {t:"Sabana tropis mendukung megafauna herbivora dan predator besar.", a:true, e:"Benar. Contoh: Afrika Timur."},
+    {t:"Tundra memiliki lapisan permafrost yang menghalangi pertumbuhan pohon.", a:true, e:"Benar. Tanah beku permanen."},
+    {t:"Hutan gugur selalu hijau sepanjang tahun.", a:false, e:"Salah. Menggugurkan daun pada musim dingin."}
+  ]
+},
+{
+  topik:"Konservasi",
+  statements:[
+    {t:"UU No. 5/1990 mengamanatkan perlindungan sistem penyangga kehidupan.", a:true, e:"Benar. Salah satu dari tiga aspek konservasi."},
+    {t:"Kebun raya hanya berfungsi sebagai tempat rekreasi.", a:false, e:"Salah. Kebun raya juga berfungsi konservasi ex situ, penelitian, dan pendidikan."},
+    {t:"Permen LHK memuat daftar jenis tumbuhan dan satwa yang dilindungi.", a:true, e:"Benar. Contoh: Permen LHK No. 106/2018."}
+  ]
+},
+{
+  topik:"Dampak Kerusakan Lingkungan",
+  statements:[
+    {t:"Deforestasi meningkatkan risiko banjir karena hilangnya vegetasi penyerap air.", a:true, e:"Benar. Akar pohon meningkatkan infiltrasi."},
+    {t:"Kebakaran lahan gambut hanya berdampak lokal, tidak transnasional.", a:false, e:"Salah. Asap dapat melintasi batas negara."},
+    {t:"Pembangunan berkelanjutan menekankan keseimbangan ekonomi, sosial, dan lingkungan.", a:true, e:"Benar. Tiga pilar pembangunan berkelanjutan."}
+  ]
+}
+];
+
+/* ============================================================
+   SOAL ESAI (15)
+   ============================================================ */
+const ESAI = [
+{
+  topik:"Faktor Keanekaragaman Hayati",
+  q:"Analisislah bagaimana kombinasi faktor geografis, iklim, dan sejarah geologi menjelaskan tingginya keanekaragaman hayati Indonesia. Berikan contoh spesifik untuk setiap faktor.",
+  rubric:[
+    {skor:5, d:"Menganalisis ketiga faktor secara integratif dengan contoh spesifik dan tepat (posisi geografis + iklim tropis + sejarah Paparan Sunda/Sahul), serta menjelaskan mekanisme sinergisnya."},
+    {skor:4, d:"Menganalisis ketiga faktor dengan contoh yang sebagian besar tepat, tetapi kurang menjelaskan keterkaitan antarfaktor."},
+    {skor:3, d:"Menyebutkan ketiga faktor dengan contoh terbatas; analisis belum mendalam."},
+    {skor:2, d:"Hanya menyebutkan satu atau dua faktor dengan contoh minimal."},
+    {skor:1, d:"Jawaban sangat umum, tanpa contoh atau analisis."},
+    {skor:0, d:"Tidak menjawab atau jawaban tidak relevan."}
+  ]
+},
+{
+  topik:"Zoogeografi Wallace",
+  q:"Evaluasilah peran Garis Wallace dan Garis Weber dalam menjelaskan persebaran fauna di Indonesia. Mengapa kedua garis ini tidak selalu berlaku sama untuk semua takson?",
+  rubric:[
+    {skor:5, d:"Mengevaluasi peran kedua garis dengan tepat, menjelaskan perbedaan posisi dan fungsinya, serta menganalisis mengapa batas persebaran bersifat takson-spesifik (kemampuan dispersal berbeda)."},
+    {skor:4, d:"Menjelaskan kedua garis dengan benar, tetapi analisis tentang perbedaan takson kurang mendalam."},
+    {skor:3, d:"Menyebutkan kedua garis dan fungsi dasarnya, tanpa evaluasi kritis."},
+    {skor:2, d:"Hanya menyebutkan satu garis atau salah memahami posisinya."},
+    {skor:1, d:"Jawaban sangat dangkal."},
+    {skor:0, d:"Tidak menjawab."}
+  ]
+},
+{
+  topik:"Karakteristik Bioma Dunia",
+  q:"Rancanglah sebuah tabel perbandingan yang memuat minimal empat bioma dunia (tundra, taiga, hutan hujan tropis, sabana) berdasarkan parameter suhu, curah hujan, vegetasi dominan, dan contoh wilayah. Jelaskan implikasi perbedaan tersebut bagi keanekaragaman hayati.",
+  rubric:[
+    {skor:5, d:"Tabel lengkap dan akurat untuk empat bioma, disertai penjelasan implikasi ekologis yang mendalam."},
+    {skor:4, d:"Tabel sebagian besar akurat, penjelasan implikasi cukup."},
+    {skor:3, d:"Tabel kurang lengkap atau terdapat satu kesalahan konsep."},
+    {skor:2, d:"Tabel sangat minim atau banyak kesalahan."},
+    {skor:1, d:"Hanya menyebut nama bioma tanpa data."},
+    {skor:0, d:"Tidak menjawab."}
+  ]
+},
+{
+  topik:"Konservasi", tka:true,
+  q:"Sebuah kawasan Wallacea mengalami penurunan populasi spesies endemik akibat fragmentasi habitat. Rancanglah strategi konservasi terpadu yang mengintegrasikan pendekatan in situ dan ex situ, serta justifikasikan pilihan Anda berdasarkan prinsip ekologi dan kebijakan konservasi di Indonesia (UU No. 5/1990).",
+  rubric:[
+    {skor:5, d:"Merancang strategi terpadu yang operasional: konektivitas koridor (in situ), populasi cadangan (ex situ), restorasi habitat, partisipasi masyarakat, dan penegakan hukum; justifikasi berbasis ekologi dan UU No. 5/1990."},
+    {skor:4, d:"Strategi cukup terpadu dan justifikasi memadai, tetapi salah satu komponen kurang operasional."},
+    {skor:3, d:"Menyebutkan in situ dan ex situ secara terpisah tanpa integrasi yang jelas."},
+    {skor:2, d:"Hanya menyebut satu pendekatan."},
+    {skor:1, d:"Jawaban normatif tanpa strategi konkret."},
+    {skor:0, d:"Tidak menjawab."}
+  ]
+},
+{
+  topik:"Sebaran Flora & Fauna",
+  q:"Justifikasilah mengapa Papua memiliki tingkat endemisme flora dan fauna yang lebih tinggi dibandingkan Jawa, meskipun keduanya berada di Indonesia. Gunakan konsep biogeografi pulau dalam jawaban Anda.",
+  rubric:[
+    {skor:5, d:"Membandingkan Papua dan Jawa dengan tepat: luas, isolasi, topografi, sejarah geologi; menggunakan teori biogeografi pulau (species-area, isolation) secara akurat."},
+    {skor:4, d:"Perbandingan cukup baik, tetapi satu faktor kurang dijelaskan."},
+    {skor:3, d:"Menyebutkan faktor isolasi dan luas tanpa analisis mendalam."},
+    {skor:2, d:"Jawaban umum tanpa perbandingan."},
+    {skor:1, d:"Sangat dangkal."},
+    {skor:0, d:"Tidak menjawab."}
+  ]
+},
+{
+  topik:"Dampak Kerusakan Lingkungan", tka:true,
+  q:"Berdasarkan data BPS (deforestasi netto 2024: 175.437,7 ha; 2023: 121.103,5 ha), prediksikan dampak jangka panjang peningkatan deforestasi terhadap keanekaragaman hayati dan iklim di Indonesia. Ajukan dua rekomendasi kebijakan yang konkret.",
+  rubric:[
+    {skor:5, d:"Prediksi dampak didukung data dan mekanisme ekologis (fragmentasi, emisi, kepunahan lokal); dua rekomendasi konkret dan relevan (moratorium, restorasi, evaluasi konsesi)."},
+    {skor:4, d:"Prediksi cukup baik, rekomendasi relevan tetapi kurang spesifik."},
+    {skor:3, d:"Prediksi umum, rekomendasi normatif."},
+    {skor:2, d:"Hanya menyebut dampak tanpa rekomendasi."},
+    {skor:1, d:"Jawaban sangat umum."},
+    {skor:0, d:"Tidak menjawab."}
+  ]
+},
+{
+  topik:"Faktor Keanekaragaman Hayati",
+  q:"Evaluasilah pernyataan berikut: 'Keanekaragaman hayati Indonesia hanya ditentukan oleh letak astronomis.' Setujukah Anda? Berikan argumen berbasis bukti.",
+  rubric:[
+    {skor:5, d:"Menolak pernyataan dengan argumen kuat: letak astronomis hanya satu faktor; faktor lain (geografis, iklim, geologi, evolusi) lebih menentukan; disertai contoh."},
+    {skor:4, d:"Menolak dengan argumen cukup, contoh terbatas."},
+    {skor:3, d:"Menolak tetapi tanpa argumen mendalam."},
+    {skor:2, d:"Ragu-ragu atau argumen lemah."},
+    {skor:1, d:"Setuju tanpa argumen."},
+    {skor:0, d:"Tidak menjawab."}
+  ]
+},
+{
+  topik:"Zoogeografi Wallace",
+  q:"Analisislah mengapa Sulawesi memiliki fauna campuran Asiatik dan Australis, serta mengapa tingkat endemismenya tinggi. Kaitkan dengan posisi Wallacea dan sejarah geologinya.",
+  rubric:[
+    {skor:5, d:"Analisis tepat: posisi transisi, sejarah terpisah dari Paparan Sunda dan Sahul, isolasi lama → campuran + endemisme; contoh fauna."},
+    {skor:4, d:"Analisis cukup, satu aspek kurang."},
+    {skor:3, d:"Menyebut posisi Wallacea tanpa analisis mendalam."},
+    {skor:2, d:"Jawaban umum."},
+    {skor:1, d:"Sangat dangkal."},
+    {skor:0, d:"Tidak menjawab."}
+  ]
+},
+{
+  topik:"Karakteristik Bioma Dunia",
+  q:"Buatlah prediksi tentang apa yang terjadi pada suatu bioma jika curah hujannya menurun drastis selama beberapa dekade. Gunakan contoh bioma hutan hujan tropis dan sabana.",
+  rubric:[
+    {skor:5, d:"Prediksi logis: hutan hujan → hutan musim/sabana; sabana → padang rumput/gurun; menjelaskan perubahan vegetasi, fauna, dan fungsi ekosistem."},
+    {skor:4, d:"Prediksi cukup logis, kurang detail."},
+    {skor:3, d:"Prediksi umum."},
+    {skor:2, d:"Prediksi lemah."},
+    {skor:1, d:"Tidak relevan."},
+    {skor:0, d:"Tidak menjawab."}
+  ]
+},
+{
+  topik:"Konservasi",
+  q:"Bandingkan efektivitas konservasi in situ dan ex situ untuk spesies dengan populasi sangat kecil (<50 individu). Pendekatan mana yang harus diprioritaskan, dan mengapa?",
+  rubric:[
+    {skor:5, d:"Perbandingan seimbang; merekomendasikan kombinasi, dengan prioritas ex situ untuk penyelamatan darurat, disertai justifikasi ekologis dan contoh."},
+    {skor:4, d:"Perbandingan cukup, rekomendasi kurang tegas."},
+    {skor:3, d:"Hanya membandingkan tanpa rekomendasi."},
+    {skor:2, d:"Jawaban sepihak tanpa argumen."},
+    {skor:1, d:"Sangat minim."},
+    {skor:0, d:"Tidak menjawab."}
+  ]
+},
+{
+  topik:"Sebaran Flora & Fauna", tka:true,
+  q:"Data hipotetis menunjukkan bahwa 60% spesies endemik Wallacea memiliki populasi <1.000 individu dan 40% di antaranya berada di luar kawasan konservasi. Rancanglah prioritas tindakan konservasi berdasarkan data tersebut, dan jelaskan indikator keberhasilannya.",
+  rubric:[
+    {skor:5, d:"Prioritas berbasis data: perluasan kawasan, koridor, penegakan hukum, ex situ; indikator terukur (populasi, tutupan habitat, konflik)."},
+    {skor:4, d:"Prioritas cukup relevan, indikator terbatas."},
+    {skor:3, d:"Prioritas umum tanpa indikator."},
+    {skor:2, d:"Tidak menggunakan data."},
+    {skor:1, d:"Sangat umum."},
+    {skor:0, d:"Tidak menjawab."}
+  ]
+},
+{
+  topik:"Dampak Kerusakan Lingkungan",
+  q:"Evaluasilah kebijakan moratorium izin baru di kawasan hutan sebagai instrumen untuk menekan laju deforestasi. Apa kekuatan dan kelemahannya?",
+  rubric:[
+    {skor:5, d:"Evaluasi seimbang: kekuatan (menahan ekspansi, memberi ruang restorasi) dan kelemahan (implementasi, tumpang tindih izin, kebutuhan ekonomi); disertai rekomendasi."},
+    {skor:4, d:"Evaluasi cukup, kurang rekomendasi."},
+    {skor:3, d:"Hanya menyebut satu sisi."},
+    {skor:2, d:"Jawaban normatif."},
+    {skor:1, d:"Sangat minim."},
+    {skor:0, d:"Tidak menjawab."}
+  ]
+},
+{
+  topik:"Faktor Keanekaragaman Hayati",
+  q:"Buatlah diagram konseptual (dalam bentuk teks) yang menunjukkan hubungan antara faktor geografis, iklim, dan isolasi pulau terhadap keanekaragaman hayati Indonesia. Jelaskan setiap hubungan.",
+  rubric:[
+    {skor:5, d:"Diagram konseptual jelas dengan panah hubungan dan penjelasan setiap koneksi."},
+    {skor:4, d:"Diagram cukup jelas, penjelasan sebagian."},
+    {skor:3, d:"Diagram sederhana tanpa penjelasan."},
+    {skor:2, d:"Hanya teks tanpa struktur."},
+    {skor:1, d:"Tidak terstruktur."},
+    {skor:0, d:"Tidak menjawab."}
+  ]
+},
+{
+  topik:"Zoogeografi Wallace",
+  q:"Prediksikan apa yang terjadi pada keanekaragaman fauna Wallacea jika konektivitas darat antara Sulawesi dan Papua terbentuk kembali akibat penurunan muka laut. Gunakan prinsip biogeografi.",
+  rubric:[
+    {skor:5, d:"Prediksi berbasis prinsip: migrasi, kompetisi, kepunahan lokal spesies endemik, homogenisasi fauna; menjelaskan mekanisme."},
+    {skor:4, d:"Prediksi cukup, mekanisme terbatas."},
+    {skor:3, d:"Prediksi umum."},
+    {skor:2, d:"Tidak menggunakan prinsip."},
+    {skor:1, d:"Tidak relevan."},
+    {skor:0, d:"Tidak menjawab."}
+  ]
+},
+{
+  topik:"Dampak Kerusakan Lingkungan",
+  q:"Justifikasilah pernyataan bahwa 'kerusakan lingkungan di Indonesia adalah masalah lintas sektoral, bukan hanya tanggung jawab Kementerian Lingkungan Hidup.' Berikan contoh dan solusi.",
+  rubric:[
+    {skor:5, d:"Justifikasi kuat: deforestasi melibatkan pertanian, tambang, infrastruktur; solusi lintas sektor (tata ruang, ekonomi, pendidikan, penegakan hukum)."},
+    {skor:4, d:"Justifikasi cukup, contoh terbatas."},
+    {skor:3, d:"Umum."},
+    {skor:2, d:"Lemah."},
+    {skor:1, d:"Tidak relevan."},
+    {skor:0, d:"Tidak menjawab."}
+  ]
+}
+];
+
+/* ============================================================
+   RENDER & LOGIKA
+   ============================================================ */
+const STORAGE_KEY = 'geo11_go_master_v1';
+let state = { pg:{}, bs:{}, esai:{} };
+
+// load
+try{ const s = localStorage.getItem(STORAGE_KEY); if(s) state = JSON.parse(s); }catch(e){}
+
+function save(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+// Render PG
+const pgContainer = document.getElementById('pgContainer');
+PG.forEach((q,i)=>{
+  const div = document.createElement('div'); div.className='card';
+  let stim = q.stimulus ? `<div class="stimulus">${q.stimulus.replace(/\n/g,'<br>')}</div>` : '';
+  let badge = q.tka ? '<span class="badge-tka">TKA</span>' : '';
+  let opts = q.opts.map((o,j)=>`<label data-q="${i}" data-o="${j}"><input type="radio" name="pg${i}" value="${j}" ${state.pg[i]==j?'checked':''}><span>${String.fromCharCode(65+j)}. ${o}</span></label>`).join('');
+  div.innerHTML = `<span class="q-num">PG ${i+1}</span>${badge}<div class="q-text">${q.q}</div>${stim}<div class="options">${opts}</div>
+  <button class="btn btn-sm btn-outline" data-expl="${i}" style="margin-top:6px">Lihat Pembahasan</button>
+  <div class="explain" id="exp-pg-${i}"><b>Pembahasan:</b> ${q.exp}</div>`;
+  pgContainer.appendChild(div);
+});
+// PG selection visual + save
+pgContainer.addEventListener('change', e=>{
+  if(e.target.type==='radio'){
+    const q = e.target.name.replace('pg','');
+    state.pg[q] = parseInt(e.target.value); save();
+    document.querySelectorAll(`label[data-q="${q}"]`).forEach(l=>l.classList.remove('selected'));
+    e.target.closest('label').classList.add('selected');
+    updateProgress();
+  }
+});
+// explain toggle
+document.addEventListener('click', e=>{
+  if(e.target.dataset.expl!==undefined){
+    const el = document.getElementById('exp-pg-'+e.target.dataset.expl);
+    el.classList.toggle('show');
+    e.target.textContent = el.classList.contains('show') ? 'Sembunyikan Pembahasan' : 'Lihat Pembahasan';
+  }
+});
+
+// Render BS
+const bsContainer = document.getElementById('bsContainer');
+BS.forEach((q,i)=>{
+  const div = document.createElement('div'); div.className='card';
+  let stmts = q.statements.map((s,j)=>{
+    const key = `${i}-${j}`;
+    const val = state.bs[key];
+    return `<div class="bs-statement">
+      <div>${String.fromCharCode(97+j)}. ${s.t}</div>
+      <div class="bs-choices">
+        <label><input type="radio" name="bs${key}" value="true" ${val==='true'?'checked':''}> Benar</label>
+        <label><input type="radio" name="bs${key}" value="false" ${val==='false'?'checked':''}> Salah</label>
+      </div>
+      <div class="bs-key" id="bskey-${key}"><b>Kunci:</b> ${s.a?'Benar':'Salah'}. ${s.e}</div>
+    </div>`;
+  }).join('');
+  div.innerHTML = `<span class="q-num">B/S ${i+1}</span><div class="q-text">${q.topik}</div>${stmts}
+  <button class="btn btn-sm btn-outline" data-bskey="${i}" style="margin-top:8px">Lihat Kunci &amp; Alasan</button>`;
+  bsContainer.appendChild(div);
+});
+bsContainer.addEventListener('change', e=>{
+  if(e.target.type==='radio'){
+    const key = e.target.name.replace('bs','');
+    state.bs[key] = e.target.value; save();
+    updateProgress();
+  }
+});
+document.addEventListener('click', e=>{
+  if(e.target.dataset.bskey!==undefined){
+    const idx = e.target.dataset.bskey;
+    const q = BS[idx];
+    q.statements.forEach((s,j)=>{
+      const el = document.getElementById(`bskey-${idx}-${j}`);
+      if(el) el.classList.toggle('show');
+    });
+    e.target.textContent = e.target.textContent.includes('Sembunyikan') ? 'Lihat Kunci & Alasan' : 'Sembunyikan Kunci & Alasan';
+  }
+});
+
+// Render Esai
+const esaiContainer = document.getElementById('esaiContainer');
+ESAI.forEach((q,i)=>{
+  const div = document.createElement('div'); div.className='card essay';
+  let rub = q.rubric.map(r=>`<tr><td>${r.skor}</td><td>${r.d}</td></tr>`).join('');
+  div.innerHTML = `<span class="q-num">Esai ${i+1}</span><div class="q-text">${q.q}</div>
+  <textarea id="esai-${i}" placeholder="Tulis jawaban Anda di sini...">${state.esai[i]||''}</textarea>
+  <button class="btn btn-sm btn-outline" data-rub="${i}" style="margin-top:8px">Buka/Tutup Rubrik Penskoran</button>
+  <div class="rubric" id="rub-${i}"><b>Rubrik Holistik (0–5)</b><table><tr><th>Skor</th><th>Deskriptor</th></tr>${rub}</table></div>`;
+  esaiContainer.appendChild(div);
+});
+esaiContainer.addEventListener('input', e=>{
+  if(e.target.tagName==='TEXTAREA'){
+    const idx = e.target.id.replace('esai-','');
+    state.esai[idx] = e.target.value; save();
+  }
+});
+document.addEventListener('click', e=>{
+  if(e.target.dataset.rub!==undefined){
+    document.getElementById('rub-'+e.target.dataset.rub).classList.toggle('show');
+  }
+});
+
+// Check PG
+document.getElementById('btnCheckPG').addEventListener('click', ()=>{
+  let correct=0, total=PG.length;
+  PG.forEach((q,i)=>{
+    const chosen = state.pg[i];
+    const labels = document.querySelectorAll(`label[data-q="${i}"]`);
+    labels.forEach(l=>{
+      l.style.background=''; l.style.borderColor='';
+      if(parseInt(l.dataset.o)===q.ans) l.style.background='#dcfce7', l.style.borderColor='#16a34a';
+      if(chosen!==undefined && parseInt(l.dataset.o)===chosen && chosen!==q.ans) l.style.background='#fee2e2', l.style.borderColor='#dc2626';
+    });
+    if(chosen===q.ans) correct++;
+  });
+  const pct = Math.round(correct/total*100);
+  const el = document.getElementById('pgScore');
+  el.innerHTML = `Skor PG: <span class="score-badge ${pct>=75?'score-good':pct>=50?'score-mid':'score-bad'}">${correct}/${total} (${pct}%)</span>`;
+});
+
+// Check BS
+document.getElementById('btnCheckBS').addEventListener('click', ()=>{
+  let correct=0, total=0;
+  BS.forEach((q,i)=>{
+    q.statements.forEach((s,j)=>{
+      total++;
+      const key = `${i}-${j}`;
+      const val = state.bs[key];
+      if(val === (s.a?'true':'false')) correct++;
+    });
+  });
+  const pct = Math.round(correct/total*100);
+  const el = document.getElementById('bsScore');
+  el.innerHTML = `Skor B/S: <span class="score-badge ${pct>=75?'score-good':pct>=50?'score-mid':'score-bad'}">${correct}/${total} (${pct}%)</span>`;
+});
+
+// Progress
+function updateProgress(){
+  const pgAns = Object.keys(state.pg).length;
+  document.getElementById('progPG').style.width = (pgAns/PG.length*100)+'%';
+  const bsAns = Object.keys(state.bs).length;
+  const bsTotal = BS.reduce((a,q)=>a+q.statements.length,0);
+  document.getElementById('progBS').style.width = (bsAns/bsTotal*100)+'%';
+}
+updateProgress();
+
+// Restore selected PG visual
+PG.forEach((q,i)=>{
+  if(state.pg[i]!==undefined){
+    const lbl = document.querySelector(`label[data-q="${i}"][data-o="${state.pg[i]}"]`);
+    if(lbl) lbl.classList.add('selected');
+  }
+});
+
+// Tabs
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.target).classList.add('active');
+  });
+});
+
+// Timer
+let timerInterval=null, timeLeft=120*60, running=false;
+const timerDisplay = document.getElementById('timerDisplay');
+function fmt(s){ return `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`; }
+function tick(){
+  if(timeLeft>0){ timeLeft--; timerDisplay.textContent=fmt(timeLeft); }
+  else { clearInterval(timerInterval); running=false; timerDisplay.textContent='00:00'; alert('Waktu habis!'); }
+}
+document.getElementById('btnTimerStart').addEventListener('click', ()=>{
+  if(!running){ running=true; clearInterval(timerInterval); timerInterval=setInterval(tick,1000); }
+});
+document.getElementById('btnTimerStop').addEventListener('click', ()=>{
+  running=false; clearInterval(timerInterval);
+});
+document.getElementById('btnTimerReset').addEventListener('click', ()=>{
+  running=false; clearInterval(timerInterval); timeLeft=120*60; timerDisplay.textContent=fmt(timeLeft);
+});
+timerDisplay.textContent = fmt(timeLeft);
+
+// Reset all
+document.getElementById('btnResetAll').addEventListener('click', ()=>{
+  if(confirm('Hapus semua jawaban dan mulai ulang?')){
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  }
+});
+
+// Keys
+const keysGrid = document.getElementById('keysGrid');
+let keysHTML = '<b>PG:</b> ';
+PG.forEach((q,i)=>{ keysHTML += `${i+1}=${String.fromCharCode(65+q.ans)} `; });
+keysHTML += '<br><br><b>B/S:</b> ';
+BS.forEach((q,i)=>{ q.statements.forEach((s,j)=>{ keysHTML += `${i+1}${String.fromCharCode(97+j)}=${s.a?'B':'S'} `; }); });
+keysGrid.innerHTML = keysHTML;
+document.getElementById('keysToggle').addEventListener('click', ()=>{
+  const c = document.getElementById('keysContent');
+  c.classList.toggle('show');
+  document.getElementById('keysToggle').textContent = c.classList.contains('show') ? '🔑 Sembunyikan Kunci Jawaban Ringkas' : '🔑 Tampilkan Kunci Jawaban Ringkas (PG & B/S)';
+});
+</script>
+</body>
+</html>
